@@ -100,12 +100,6 @@ nav button[aria-selected=true]{font-weight:800}
 </style>
 <style>
 .depth h2{font-size:22px;font-weight:800;line-height:1.1}.depth p{font-size:14px;color:var(--mute);line-height:1.35;min-height:2.7em}
-#rail{position:relative;height:44px;display:grid;grid-template-columns:repeat(10,1fr);margin:0 -6px;touch-action:none}
-#rail::before{content:"";position:absolute;left:5%;right:5%;top:19px;height:6px;background:var(--red)}
-#rail button{position:relative;height:44px}
-#rail button::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:var(--panel);border:4px solid var(--ink)}
-#rail button[aria-current]::after{width:26px;height:26px;margin:-13px;background:var(--red)}
-#rail button:disabled{opacity:.3}
 .grp{margin-bottom:12px}.grp h3{font-size:14px;font-weight:700;margin-bottom:6px}.grp div{display:flex;flex-wrap:wrap;gap:6px}
 .tree{font-size:15px}.tree .r{display:flex;align-items:center;min-height:44px;border-bottom:1px solid var(--line)}
 .tree .tw{width:34px;height:44px;flex:none;text-align:center;font-weight:700;color:var(--mute)}
@@ -174,7 +168,6 @@ nav button[aria-selected=true]{color:var(--red);font-weight:650}nav button[aria-
 #sub button{position:relative;padding:7px 0 8px;font-size:13px;font-weight:550;color:var(--mute)}#sub button[aria-pressed=true]{color:var(--ink);font-weight:650}#sub button[aria-pressed=true]::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:var(--red)}
 #panel{padding:8px 16px 10px}
 .depth p{font-size:12.500px;line-height:1.4;min-height:2.8em;color:var(--mute)}.depth p b{color:var(--ink);font-weight:650}.depth h2{font-size:15px;font-weight:650}
-#rail{position:static;display:flex;height:auto;grid-template-columns:none;margin:2px -16px 6px;touch-action:auto}#rail::before,#rail button::after{display:none!important}#rail button{height:auto}#rail button[aria-current]{background:var(--ink);color:var(--panel)}
 .seg,.ops,#info .acts,#beat .row{margin-inline:-16px;padding-inline:16px}.ops{margin-block:6px}
 .seg{gap:18px;border-bottom:1px solid var(--line);margin-bottom:8px;margin-top:-4px}.seg .pill{border:0;border-radius:0;padding:0;background:none;min-height:34px;position:relative;color:var(--mute)}.seg .pill[aria-pressed=true]{background:none;color:var(--ink);font-weight:650}.seg .pill[aria-pressed=true]::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--red)}
 .step h2{font-size:15.500px;font-weight:650;line-height:1.3}.step p{font-size:13.500px;line-height:1.45;margin:4px 0 8px}.step .nx span{font-size:12px}.step .ul{font-size:12px}.lead{font-size:12.500px;line-height:1.4;margin-bottom:6px}.src,.lnk,.aud{font-size:11.500px}.lnk{padding:4px 0}
@@ -214,6 +207,14 @@ input[type=range]::-moz-range-track,input[type=range]::-moz-range-progress{heigh
 @media(min-width:900px){body.cmpon .cmp{position:fixed;inset:0 0 0 372px;z-index:7;background:var(--panel);margin:0;padding:20px;gap:14px 18px;align-content:center;justify-content:center;grid-template-columns:repeat(2,min(calc((100vh - 140px)/2),calc((100vw - 372px - 58px)/2)))}body.cmpon .cmp i{width:24px;height:24px;font-size:13px}body.cmpon .cmp i.on{width:32px;height:32px;font-size:16px}}
 #info .bk{display:flex;align-items:center;gap:2px;align-self:flex-start;max-width:calc(100% - 24px);min-height:36px;margin:0 0 -4px 8px;padding:0 10px 0 4px;border:0;background:none;color:var(--red);font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#info .bk svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 body.cmpon #panel h3{margin-top:18px}
+#panel .ov{margin:2px -16px 8px;justify-content:flex-start}.step .do{margin:0 0 6px;padding-inline-start:20px;font-size:13.500px;line-height:1.45}.step .do li{margin:0 0 5px;padding-inline-start:2px}.step .do li::marker{color:var(--mute);font-size:12px;font-variant-numeric:tabular-nums}
+.od{display:grid;grid-template-columns:76px 1fr;gap:6px 12px;margin:0 0 10px;font-size:13px;line-height:1.45}.od dt{color:var(--mute);font-size:12px;line-height:1.55}.od dd{margin:0}.od .k-risk{color:var(--red);font-weight:600}.od.wide{display:block}.od.wide dt{margin-top:10px;font-weight:650}.od.wide dd{font-size:13.500px}
+#panel .step .nx{position:sticky;bottom:-10px;background:var(--panel);padding:8px 0 10px;margin-bottom:-10px}
+.oh{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:-8px;background:var(--panel);padding:8px 0;margin-top:-8px;z-index:1}.opx h3{margin:16px 0 4px}.os{border-top:1px solid var(--line);padding:4px 0 2px}.os>button{display:flex;align-items:center;gap:9px;width:100%;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}.os>button i{font-style:normal;color:var(--mute);font-size:12px;min-width:16px;font-variant-numeric:tabular-nums}.os>button b{flex:1;font-size:15px;font-weight:650}.os>button span{color:var(--red);font-size:12.500px;font-weight:600}.os>button[aria-current] i{color:var(--red);font-weight:700}
+@media(max-width:899px) and (min-height:481px){body.opall #dock{max-height:84%}}
+@media(min-width:900px){body.optour #panel{max-height:68%}body.opall #info{display:none}body.opall #panel{max-height:none;flex:1}}
+.dn{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}.dn>div{text-align:center;padding:0 2px}.dn b{display:block;font-size:15px;font-weight:650;line-height:1.25}.dn small{color:var(--mute);font-size:11.500px}.dn .pill{display:flex;align-items:center;justify-content:center;gap:2px;min-height:40px;padding:0 10px;font-size:13px;min-width:0}.dn .pill:last-child{justify-self:end}.dn .pill:first-child{justify-self:start}.dn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ds{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-size:12px;color:var(--mute);margin:2px 0}.depth p{margin:0 0 8px}.dk{display:flex;flex-wrap:wrap;gap:6px}.dk .pill{min-height:36px;font-size:12.500px}.dk.all{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
 </style>
 <section id="dock">
   <button id="grab" aria-label="Fold the panel" aria-expanded="true"><i></i></button>

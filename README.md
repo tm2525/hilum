@@ -1,6 +1,6 @@
 # Hilum
 
-3D surgical anatomy of the heart and lungs for iPad and computer: dissection layers, step-by-step operations, a beating heart with diseases, blood flow and pressures, left ventricular size (LVIDd, LVIDs, LVEDV, LVESV) for each stage of valve disease, viva cases, step drills, simulated echo, two real CT scans with the patient's anatomy in 3D, ventricular septal defect and rupture after infarction, open and keyhole operating views, side-by-side pictures of the same target by VATS, robot and open surgery and through a sternotomy or a small incision, embryology, lung subsegments and sliders that reshape the heart.
+3D surgical anatomy of the heart and lungs for iPad and computer: dissection layers, 130 step-by-step operations with set-up, method, kit, risks, checks and finish, a beating heart with diseases, blood flow and pressures, left ventricular size (LVIDd, LVIDs, LVEDV, LVESV) for each stage of valve disease, viva cases, step drills, simulated echo, two real CT scans with the patient's anatomy in 3D, ventricular septal defect and rupture after infarction, open and keyhole operating views, side-by-side pictures of the same target by VATS, robot and open surgery and through a sternotomy or a small incision, embryology, lung subsegments and sliders that reshape the heart.
 
 Open `index.html` from a web server or GitHub Pages. Opening the file directly from a folder does not work, because the browser blocks the model files.
 
