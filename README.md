@@ -1,12 +1,16 @@
 # Hilum
 
-3D surgical anatomy of the heart and lungs for iPad and computer: dissection layers, step-by-step operations, a beating heart with diseases, blood flow and pressures, simulated echo, two real CT scans, open and keyhole operating views, embryology, lung subsegments and sliders that reshape the heart.
+3D surgical anatomy of the heart and lungs for iPad and computer: dissection layers, step-by-step operations, a beating heart with diseases, blood flow and pressures, left ventricular size (LVIDd, LVIDs, LVEDV, LVESV) for each stage of valve disease, viva cases, step drills, simulated echo, two real CT scans with the patient's anatomy in 3D, open and keyhole operating views, embryology, lung subsegments and sliders that reshape the heart.
 
 Open `index.html` from a web server or GitHub Pages. Opening the file directly from a folder does not work, because the browser blocks the model files.
 
 Study aid only. Not for diagnosis, planning or treatment.
 
+## Sections
+Add one of these to the address: `#explore`, `#operations`, `#theatre`, `#scan`, `#learn`, `#measure`, `#review`.
+
 ## Credits
 - Meshes: BodyParts3D, © The Database Center for Life Science, CC BY 4.0. Simplified, re-segmented and extended.
 - Sample CTs: "CTACardio" and "CTChest" from the 3D Slicer sample data. All or portions of this licensed product (such portions are the "Software") have been obtained under license from The Brigham and Women's Hospital, Inc. and are subject to the terms and conditions in `LICENSE-3DSlicer-sample-scan.txt`. Changed for this app: cropped, reduced to 8 bits, compressed, labels added.
+- Patient anatomy outlined with TotalSegmentator 2, open tasks "total" and "lung_vessels" (Apache License 2.0). Wasserthal J, et al. Radiology: Artificial Intelligence 2023, doi 10.1148/ryai.230024. Run with nnU-Net (Apache License 2.0), Isensee F, et al. Nature Methods 2021. Chambers, coronary arteries, calcium and nodules: methods written for this app. The 3D Slicer licence applies to these shapes too.
 - three.js, MIT licence.

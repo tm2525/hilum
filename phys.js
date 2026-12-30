@@ -2,7 +2,7 @@
 // four valves that can narrow or leak, and a pericardium. It gives pressures, volumes and flows that agree with each other.
 // Units: mmHg, ml, seconds. Values are ordinary adult ones; the conditions are set to look like textbook examples, not a patient.
 const RR=.86,ss=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
-export const BASE={El:2.7,Al:.34,Bl:.030,Er:.62,Ar:.30,Br:.0245,Ela:.36,Era:.30,Rs:.96,Rp:.055,Cas:1.55,Cvs:62,Cap:5.2,Cvp:13,
+export const BASE={El:2.7,Al:.28,Bl:.0295,Er:.62,Ar:.30,Br:.0245,Ela:.36,Era:.30,Rs:.96,Rp:.055,Cas:1.55,Cvs:62,Cap:5.2,Cvp:13,
  Rmv:.011,Rtv:.008,Rav:.008,Rpv:.008,Gmr:0,Gar:0,dyn:0,Vh:380,Kp:.030,eff:0,vol:850,V0l:4,V0r:8};
 const N=172;// 5 ms per sample
 export const ev=t=>{t=((t%RR)+RR)%RR;return t<.33?Math.pow(Math.sin(Math.PI/2*t/.33),1.3):t<.49?Math.pow(Math.cos(Math.PI/2*(t-.33)/.16),1.7):0};

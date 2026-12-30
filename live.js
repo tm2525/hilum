@@ -50,17 +50,17 @@ export function setPhase(t){t=((t%RR)+RR)%RR;const V=ss(.03,.33,t)*.97+.03*ss(.3
  const v0=t>RR-.05?(t-(RR-.05))*1000:t*1000+50,a0=t>.4?(t-(RR-.21))*1000:999;BU.uEt.value.set(v0,a0);applyState(t);return t}
 // the condition on show: its pressures and volumes come from the model in phys.js, and the volume of the left ventricle drives the walls
 export const ST={id:'normal',sol:null,adj:{fill:1,load:1,squeeze:1}};
-export function setState(id,adj){ST.id=id;if(adj)ST.adj=adj;const o={...STATES[id].o},d=ST.adj;const B={vol:850,Rs:.96,El:2.7,Er:.62};o.vol=(o.vol??B.vol)*d.fill;o.Rs=(o.Rs??B.Rs)*d.load;o.El=(o.El??B.El)*d.squeeze;o.Er=(o.Er??B.Er)*(.5+.5*d.squeeze);ST.sol=solve(o);const same=id=='normal'&&d.fill==1&&d.load==1&&d.squeeze==1;ST.plain=same;const u=BU;u.uSt.value=id=='normal'?0:1;u.uMi.value.set(0,0,0,0);if(id=='mi'){u.uMi.value.set(...INFARCT.c,INFARCT.r);u.uMk.value.set(-.15*INFARCT.out,.75*INFARCT.out,.6*INFARCT.out,INFARCT.keep)}return ST.sol}
+export function setState(id,adj,k){const Z=STATES[id];if(Z.sub)ST.k=k??(ST.id==id&&ST.k!=null?ST.k:Z.k0);else ST.k=null;ST.sub=Z.sub?.[ST.k]||null;ST.id=id;if(adj)ST.adj=adj;const o={...(ST.sub?ST.sub.o:Z.o)},d=ST.adj;const B={vol:850,Rs:.96,El:2.7,Er:.62};o.vol=(o.vol??B.vol)*d.fill;o.Rs=(o.Rs??B.Rs)*d.load;o.El=(o.El??B.El)*d.squeeze;o.Er=(o.Er??B.Er)*(.5+.5*d.squeeze);ST.o=o;ST.sol=solve(o);const same=id=='normal'&&d.fill==1&&d.load==1&&d.squeeze==1;ST.plain=same;const u=BU;u.uSt.value=id=='normal'?0:1;u.uMi.value.set(0,0,0,0);if(id=='mi'){u.uMi.value.set(...INFARCT.c,INFARCT.r);u.uMk.value.set(-.15*INFARCT.out,.75*INFARCT.out,.6*INFARCT.out,INFARCT.keep)}return ST.sol}
 function applyState(t){if(!ST.sol||ST.plain)return;const S=ST.sol,L=BU.uLf.value,A=BU.uBt.value.z,x=at(S.Vlv,t)-15*A*.8;let v=x<110?(110-x)/56:-(x-110)/86;if(ST.id=='mi')v*=1.15;BU.uBt.value.y=Math.max(-1.45,Math.min(1.22,v));
- if(ST.id=='as'){L.z*=.30}
- if(ST.id=='ar'&&(t<.045||t>.345))L.z=.17;
- const b=bumps(ST.id,t);for(let i=0;i<3;i++){const q=b[i];if(!q){BU.uBv.value[i].w=-1;continue}BU.uBc.value[i].set(...q[0],q[1]);BU.uBv.value[i].set(...q[2],q[3])}}
+ const Q=ST.sub;if(ST.id=='as'&&!Q?.fix)L.z*=Q?.lz??.3;if(ST.id=='ms'&&!(t<.05||t>.345&&t<.43)&&t>.43)L.x=1-(1-L.x)*.38;
+ if(ST.id=='ar'&&!Q?.fix&&(t<.045||t>.345))L.z=Q?.lz??.17;
+ const b=Q?.fix?[]:bumps(ST.id,t);for(let i=0;i<3;i++){const q=b[i];if(!q){BU.uBv.value[i].w=-1;continue}BU.uBc.value[i].set(...q[0],q[1]);BU.uBv.value[i].set(...q[2],q[3])}}
 export const phaseAt=t=>PHASES.find(p=>t>=p[0]&&t<p[1])||PHASES[0];
 // surface ECG, drawn from Gaussians
 const G=(t,m,s,a)=>a*Math.exp(-(((t-m)/s)**2));
 export const ecg=t=>{let y=0;for(const k of[-RR,0,RR]){const x=t+k;y+=G(x,RR-.155,.024,.13)+G(x,RR-.036,.007,-.11)+G(x,RR-.014,.0105,1)+G(x,RR+.010,.0085,-.24)+G(x,.235,.045,.26)}return y};
 // which piece of the conduction system is firing (id -> time window in seconds)
-export const FIRE=[['san',RR-.225,RR-.18],['bach',RR-.18,RR-.12],['avn',RR-.13,RR-.095],['his',RR-.097,RR-.08],['lbb',RR-.082,RR-.055],['rbb',RR-.082,RR-.05]];
+export const FIRE=[['san',RR-.225,RR-.18],['bach',RR-.18,RR-.12],['avn',RR-.17,RR-.097],['his',RR-.097,RR-.08],['lbb',RR-.082,RR-.055],['rbb',RR-.082,RR-.05]];
 
 // ---------- simulated slice: an orthographic picture of the plane, coloured by what the tissue does to sound or X-rays
 const W={echo:{myo:.46,atr:.44,sept:.46,sep:.52,pap:.5,mus:.42,valve:.86,chord:.6,fib:.9,cond:.46,art:.03,vein:.03,pa:.03,pv:.03,air:.0,lung:.62,oes:.4,fat:.55,peri:.8,thy:.4,node:.35,bone:.9,cart:.6,blood:.02,out:.20,pros:1,graft:.9,pat:.85,def:.05,inc:.6,can:1,lym:.03,nrv:.4,pleu:.7,effu:.025},
