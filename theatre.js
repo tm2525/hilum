@@ -1,6 +1,8 @@
 // Operating views: the wound as the surgeon sees it, tools that are placed by hand, and distances to what must not be hurt.
 // Everything outside the anatomy (drape, wound edges, retractor, cannulae) is drawn here. Distances are measured on this one model.
 import * as T from 'three';
+import {SAPP,STOOL,SOPS,MORE,makeScope} from './scope.js';
+export {makeScope};
 const V=(x,y,z)=>new T.Vector3(x,y,z),GV=['aao','arch','pt','rpa','lpa','svc','ivc','rspv','ripv','lspv','lipv','bca','lcca','lsa','lbcv','rbcv'];
 // ---------- approaches. c centre of the wound, n toward the surgeon, u up the screen, a half width and b half height in mm
 export const APP=[
@@ -37,6 +39,8 @@ export const TOOL={
  llla:{thin:1,n:'Lower lobe artery',k:'staple',to:['lpai','ls6a'],say:'Tap the interlobar artery in the fissure, below the lingular branches.',hz:[['ls4a',7,'The lingular artery must stay above the staple line.'],['ls5a',7,'The lingular artery must stay above the staple line.'],['lulb',4,'The upper lobe bronchus is against the artery.']]},
  lllbr:{thin:1,n:'Lower lobe bronchus',k:'staple',to:['lllb','ls6b'],say:'Tap the left lower lobe bronchus.',hz:[['lulb',5,'Too high narrows the upper lobe bronchus.'],['lpai',4,'The artery lies on it.'],['vag',6,'The nerve runs behind.']]}};
 export const OPS={avr:['Aortic valve replacement',['aoc','tst','ret','vent','clamp','ant','aot']],mv:['Mitral repair',['aoc','svcc','ivcc','clamp','ant','latr']],tv:['Tricuspid repair',['aoc','svcc','ivcc','ratr']],cabg:['Coronary grafting',['aoc','tst','clamp','ant','lad']],avrm:['Aortic valve replacement',['clamp','ant','aot'],'Blood goes in and out through the groin.'],mvm:['Mitral repair',['peri','latr'],'Blood goes in and out through the groin. The clamp comes through its own small hole in the axilla.'],tvm:['Tricuspid repair',['peri','ratr'],'Blood goes in and out through the groin, with a neck line for the upper cava.'],midcab:['Single graft, beating heart',['lad'],'No bypass. A stabiliser holds the artery still.'],lll:['Left lower lobectomy',['lig','lllv','llla','lllbr']],rul:['Right upper lobectomy',['rulv','rula','rulbr']],duct:['Thoracic duct ligation',['duct']],er:['Emergency thoracotomy',['peri','xdta'],'Open the pericardium, let the clot out, and control the aorta.']};
+// keyhole approaches and the other lobectomies live in scope.js; the lobectomies are also offered through the open chest
+Object.assign(TOOL,STOOL);for(const k in MORE)Object.assign(TOOL[k],MORE[k]);Object.assign(OPS,SOPS);APP.find(a=>a.id=='lpl').ops.push('lul');APP.find(a=>a.id=='rpl').ops.splice(1,0,'rml','rll');APP.push(...SAPP);
 
 // ---------- drawing the wound
 const noise=(x,y)=>Math.sin(x*.031+1.3*Math.sin(y*.021))+Math.sin(y*.037+1.7*Math.sin(x*.017)+2)+.5*Math.sin(x*.09+y*.07);
