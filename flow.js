@@ -36,11 +36,11 @@ export async function makeFlow(quality){
    vel[j]=vel[j]*.5+dx*.5;vel[j+1]=vel[j+1]*.5+dy*.5;vel[j+2]=vel[j+2]*.5+dz*.5;prev[j]=xyz[j]=o[0];prev[j+1]=xyz[j+1]=o[1];prev[j+2]=xyz[j+2]=o[2];
    const fade=w<.03&&key==p.inn?w/.03:key==p.out&&w>.94?(1-w)/.06:1;siz[i]=1.55*Math.max(0,fade);const B=p.L?RED:BLU,h=Math.min(1,s/900)*.55;for(let c=0;c<3;c++)col[j+c]=B[c]+(1-B[c])*h*(c==2?.35:.7)}
   // leaks: a separate spray through the closed valve
-  const qmr=Math.max(0,-at(ST.sol.Qmv,t)),qar=Math.max(0,-at(ST.sol.Qav,t)),J_=ST_=='ar'?JET.ar:ST_=='mr'?JET.mr:JET.mrc,q=ST_=='ar'?qar:qmr,amt=Math.min(1,q/(ST_=='hocm'||ST_=='dcm'?90:170));
+  const qmr=Math.max(0,-at(ST.sol.Qmv,t)),qar=Math.max(0,-at(ST.sol.Qav,t)),J0=JET[ST_]||JET.mrc,J_=(ST_=='vsd'||ST_=='vsr')&&at(ST.sol.Qvs,t)<0?[J0[2],J0[1],J0[0]]:J0,q=ST_=='ar'?qar:qmr,hole=JET[ST_]&&(ST_=='vsd'||ST_=='vsr'),qv=hole?at(ST.sol.Qvs,t):0,amt=hole?Math.min(1,Math.abs(qv)/230):Math.min(1,q/(ST_=='hocm'||ST_=='dcm'?90:170));
   for(let k=0;k<NJ;k++){const i=n+k,j=i*3,g=(k*.6180339)%1,ph=(T_*3.1+g)%1,on=amt>.04&&(k/NJ)<amt*1.2+.1;if(!on){siz[i]=0;continue}const a=k*2.4,sp=(1.2+ph*11)*Math.sqrt((k*.754877)%1);for(let c=0;c<3;c++)o[c]=J_[0][c]*(1-ph)*(1-ph)+2*J_[1][c]*ph*(1-ph)+J_[2][c]*ph*ph;o[4]=J_[2][0]-J_[0][0];o[5]=J_[2][1]-J_[0][1];o[6]=J_[2][2]-J_[0][2];side(o,a+ph*2.,1,sp);const l=Math.hypot(o[4],o[5],o[6]);xyz[j]=o[0];xyz[j+1]=o[1];xyz[j+2]=o[2];for(let c=0;c<3;c++){prev[j+c]=o[c];vel[j+c]=o[4+c]/l*520*(1-ph*.6)}siz[i]=1.25*(1-ph*.35);const m=k%3;col[j]=m==0?1:m==1?.95:.25;col[j+1]=m==0?.82:m==1?.35:.85;col[j+2]=m==0?.1:m==1?.05:.45}
   for(const b_ of[ap,ac,as,av])b_.needsUpdate=true},
   clip(pl){const v=u.uPn.value;pl?v.set(pl.normal.x,pl.normal.y,pl.normal.z,pl.constant):v.set(0,0,0,0)},height(h){u.uH.value=h*.5},
   doppler(R,cam,pl,o,px,bd,ln){du.uBd.value.copy(bd);du.uLn.value=ln;du.uPl.value.set(pl.normal.x,pl.normal.y,pl.normal.z,pl.constant);du.uO.value.copy(o);du.uS.value=px;R.render(ds,cam)},
   dispose(){G.dispose();mat.dispose();dm.dispose()}}}
 // leak paths: from, bend, to
-const JET={mr:[[25,1295,-4],[21,1309,-6],[8,1327,2]],mrc:[[25,1299,-1],[22,1306,-12],[24,1318,-20]],ar:[[22,1316,20],[27,1305,20],[33,1299,14]]};
+const JET={mr:[[25,1295,-4],[21,1309,-6],[8,1327,2]],mrc:[[25,1299,-1],[22,1306,-12],[24,1318,-20]],vsd:[[23,1306,20],[13,1310,27],[-2,1306,40]],vsr:[[50,1286,38],[40,1284,48],[23,1290,57]],ar:[[22,1316,20],[27,1305,20],[33,1299,14]]};

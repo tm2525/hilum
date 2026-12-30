@@ -46,6 +46,27 @@ STATES.mr.sub=[
  {n:'Severe, early change',o:{Gmr:24,vol:1090,Bl:.0183,Er:.7,El:1.1,Vh:560},w:[9,9],d:'LVIDs has passed 40 mm. The ejection fraction still looks normal because half of the stroke goes back into the atrium against little resistance.'},
  {n:'Severe, failing',o:{Gmr:24,vol:1130,Bl:.0165,Al:.42,Er:.55,El:.74,Vh:600,Rs:1.1},w:[9,9],d:'The ventricle is large in both phases and the forward stroke has dropped. Pressure backs up into the atrium and the lungs.'},
  {n:'After repair',o:{Rmv:.018,vol:890,Bl:.0245,El:1.55,Vh:450},w:[9,9],fix:1,d:'The leak has gone and the ventricle is smaller. The ejection fraction has dropped, because all of the stroke now has to leave through the aorta.'}];STATES.mr.k0=0;
+// ---------- holes and tears. inf = middle and radius of the dead wall, jet = path of the shunt in flow.js
+STATES.vsd={n:'Ventricular septal defect',w:[9,9],view:['toe',5],x:'I1087-1088,1163',tour:'Ventricular septal defects',k0:1,o:{Gvs:20,vol:1010,Bl:.0185,Al:.3,Er:1.05,Br:.021,Rs:1,Rp:.045,Cap:6,Vh:640,El:2,Cvp:15},
+ d:'A large hole in the septum. In systole blood takes the easier way, into the right ventricle and the lungs. All of it comes back to the left side, so it is the left ventricle that enlarges.',
+ p:{Ejection:'Most of the shunt crosses now. The right ventricle is contracting too, so the blood passes almost straight into the pulmonary artery.','Isovolumic contraction':'The left ventricle already leaks into the right before the aortic valve opens.'},
+ sub:[{n:'Small',o:{Gvs:3,vol:890,Bl:.0275,Vh:420},w:[9,9],d:'A small hole keeps the pressures apart. The jet is fast and loud but carries little blood, and the ventricles keep their size.'},
+ {n:'Large, high flow',o:{Gvs:20,vol:1010,Bl:.0185,Al:.3,Er:1.05,Br:.021,Rs:1,Rp:.045,Cap:6,Vh:640,El:2,Cvp:15},w:[9,9]},
+ {n:'High lung resistance',o:{Gvs:45,vol:960,Er:2.6,Ar:.5,Rp:1.35,Cap:1.5,Rs:.95,Vh:480,Bl:.0285},w:[10,10],d:'Eisenmenger physiology. The lung vessels are now so stiff that the right ventricle works at systemic pressure. Blood crosses to the left, the patient is blue, and the left ventricle is no longer large. Closing the hole would take away the right ventricle’s only way out.'},
+ {n:'After closure',o:{vol:850,Bl:.0245,Vh:460,El:2.1},w:[9,9],fix:1,d:'The shunt has gone. The left ventricle no longer carries the extra flow, so LVEDV falls first. The ejection fraction can dip for a while.'}]};
+STATES.vsr={n:'Septal rupture after infarction',w:[9,9],view:['toe',1],x:'I456,464-467',tour:'Septal rupture after infarction',k0:0,inf:[50,1290,51,31],o:{},
+ d:'An anterior infarct has torn through the septum near the apex. Nothing has had time to adapt. Blood that should reach the aorta goes to the lungs, so pressure and forward stroke are low although the ejection fraction looks good.',
+ p:{Ejection:'Forward stroke and shunt compete. The higher the resistance in the arteries, the more goes through the hole.'},
+ sub:[{n:'Fresh tear',o:{Gvs:19,vol:1010,El:1.2,Al:.42,Bl:.024,Er:.5,Rs:1.3,Rp:.05,Vh:500},w:[8,9]},
+ {n:'Resistance lowered',o:{Gvs:19,vol:1010,El:1.25,Al:.42,Bl:.024,Er:.5,Rs:.85,Rp:.05,Vh:500},w:[8,9],d:'Lower resistance in the arteries sends more blood forward and less through the hole. A balloon pump works the same way in systole, and it also raises diastolic pressure, which is not modelled here. The gain is small and does not last.'},
+ {n:'After patch repair',o:{vol:960,El:1.2,Al:.5,Bl:.0265,Rs:1.05,Vh:480},w:[8,9],fix:1,d:'The shunt has gone and the right side is unloaded. The infarct is still there. The ejection fraction is lower than before the operation because the ventricle has lost its easy way out.'}]};
+STATES.fwr={n:'Free wall rupture',w:[8,9],view:['tte',4],x:'I450',tour:'Free wall rupture and aneurysms',k0:0,inf:[64,1285,22,27],o:{},
+ d:'Blood oozes through a tear in a lateral infarct and collects round the heart. The chambers cannot fill, and the filling pressures on both sides come together.',
+ p:{'Rapid filling':'The free wall of the right ventricle folds inwards while the tricuspid valve is open.','Atrial contraction':'The right atrial wall folds inwards late in diastole.'},
+ sub:[{n:'Oozing',o:{El:1.3,Al:.42,Bl:.026,vol:1130,Rs:1.35,eff:22},w:[8,9]},
+ {n:'Tamponade',o:{El:1.3,Al:.42,Bl:.026,vol:1360,Rs:1.5,eff:52},w:[8,9],d:'More blood and clot round the heart. Right atrial, pulmonary diastolic and left atrial pressures are now almost the same. Little blood gets in, so little gets out.'},
+ {n:'Blow-out',o:{El:1,Al:.42,Bl:.026,vol:1500,Rs:1.6,eff:110},w:[8,9],d:'A sudden large tear. The ECG can carry on for a time while there is almost no pressure or output. This is called electromechanical dissociation. Only opening the pericardium and controlling the hole can help.'},
+ {n:'After repair',o:{El:1.25,Al:.45,Bl:.026,vol:960,Rs:1.05},w:[8,9],fix:1,d:'The pericardium is empty and the tear is covered. The heart fills again, but the infarct leaves a weaker wall.'}]};
 // ---------- movement. Bumps are smooth pushes: [centre, radius, push in mm, kind]. kind 0 everything, 1 mitral leaflets and cords only, 3 left side of the septum only
 export function bumps(id,t){
  const sys=ss(.02,.07,t)*(1-ss(.36,.42,t));

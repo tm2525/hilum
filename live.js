@@ -50,11 +50,12 @@ export function setPhase(t){t=((t%RR)+RR)%RR;const V=ss(.03,.33,t)*.97+.03*ss(.3
  const v0=t>RR-.05?(t-(RR-.05))*1000:t*1000+50,a0=t>.4?(t-(RR-.21))*1000:999;BU.uEt.value.set(v0,a0);applyState(t);return t}
 // the condition on show: its pressures and volumes come from the model in phys.js, and the volume of the left ventricle drives the walls
 export const ST={id:'normal',sol:null,adj:{fill:1,load:1,squeeze:1}};
-export function setState(id,adj,k){const Z=STATES[id];if(Z.sub)ST.k=k??(ST.id==id&&ST.k!=null?ST.k:Z.k0);else ST.k=null;ST.sub=Z.sub?.[ST.k]||null;ST.id=id;if(adj)ST.adj=adj;const o={...(ST.sub?ST.sub.o:Z.o)},d=ST.adj;const B={vol:850,Rs:.96,El:2.7,Er:.62};o.vol=(o.vol??B.vol)*d.fill;o.Rs=(o.Rs??B.Rs)*d.load;o.El=(o.El??B.El)*d.squeeze;o.Er=(o.Er??B.Er)*(.5+.5*d.squeeze);ST.o=o;ST.sol=solve(o);const same=id=='normal'&&d.fill==1&&d.load==1&&d.squeeze==1;ST.plain=same;const u=BU;u.uSt.value=id=='normal'?0:1;u.uMi.value.set(0,0,0,0);if(id=='mi'){u.uMi.value.set(...INFARCT.c,INFARCT.r);u.uMk.value.set(-.15*INFARCT.out,.75*INFARCT.out,.6*INFARCT.out,INFARCT.keep)}return ST.sol}
+export function setState(id,adj,k){const Z=STATES[id];if(Z.sub)ST.k=k??(ST.id==id&&ST.k!=null?ST.k:Z.k0);else ST.k=null;ST.sub=Z.sub?.[ST.k]||null;ST.id=id;if(adj)ST.adj=adj;const o={...(ST.sub?ST.sub.o:Z.o)},d=ST.adj;const B={vol:850,Rs:.96,El:2.7,Er:.62};o.vol=(o.vol??B.vol)*d.fill;o.Rs=(o.Rs??B.Rs)*d.load;o.El=(o.El??B.El)*d.squeeze;o.Er=(o.Er??B.Er)*(.5+.5*d.squeeze);ST.o=o;ST.sol=solve(o);const same=id=='normal'&&d.fill==1&&d.load==1&&d.squeeze==1;ST.plain=same;const u=BU;u.uSt.value=id=='normal'?0:1;u.uMi.value.set(0,0,0,0);if(id=='mi'){u.uMi.value.set(...INFARCT.c,INFARCT.r);u.uMk.value.set(-.15*INFARCT.out,.75*INFARCT.out,.6*INFARCT.out,INFARCT.keep)}else if(Z.inf){u.uMi.value.set(...Z.inf);u.uMk.value.set(0,0,0,INFARCT.keep)}return ST.sol}
 function applyState(t){if(!ST.sol||ST.plain)return;const S=ST.sol,L=BU.uLf.value,A=BU.uBt.value.z,x=at(S.Vlv,t)-15*A*.8;let v=x<110?(110-x)/56:-(x-110)/86;if(ST.id=='mi')v*=1.15;BU.uBt.value.y=Math.max(-1.45,Math.min(1.22,v));
  const Q=ST.sub;if(ST.id=='as'&&!Q?.fix)L.z*=Q?.lz??.3;if(ST.id=='ms'&&!(t<.05||t>.345&&t<.43)&&t>.43)L.x=1-(1-L.x)*.38;
  if(ST.id=='ar'&&!Q?.fix&&(t<.045||t>.345))L.z=Q?.lz??.17;
- const b=Q?.fix?[]:bumps(ST.id,t);for(let i=0;i<3;i++){const q=b[i];if(!q){BU.uBv.value[i].w=-1;continue}BU.uBc.value[i].set(...q[0],q[1]);BU.uBv.value[i].set(...q[2],q[3])}}
+ const b=Q?.fix?[]:bumps(ST.id=='fwr'?'tamp':ST.id,t);for(let i=0;i<3;i++){const q=b[i];if(!q){BU.uBv.value[i].w=-1;continue}BU.uBc.value[i].set(...q[0],q[1]);BU.uBv.value[i].set(...q[2],q[3])}}
+export const fluid=()=>ST.id=='tamp'||ST.id=='fwr'&&!ST.sub?.fix;
 export const phaseAt=t=>PHASES.find(p=>t>=p[0]&&t<p[1])||PHASES[0];
 // surface ECG, drawn from Gaussians
 const G=(t,m,s,a)=>a*Math.exp(-(((t-m)/s)**2));
