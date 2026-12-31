@@ -2867,6 +2867,8 @@ zvx('Right upper lobectomy','Horizontal fissure',{dir:[-.62,.8,.5],focus:['zebrh
 zvx('Right middle lobectomy','Horizontal fissure, last',{dir:[-.62,.8,.5],focus:['zebrh']},'~zelru');zvl('Right middle lobectomy','Horizontal fissure, last','zebrh','rspv','rpai');
 zvx('Right upper lobectomy','Oblique fissure, back part',{dir:[-.72,.8,.35],focus:['zebrp']},'~zelru','~zerfr');zvl('Right upper lobectomy','Oblique fissure, back part','zebrp','rpai','zea6');
 zvx('Left upper lobectomy','Open the oblique fissure',{dir:[.75,.8,.5],focus:['zeblf']},'~zellu','~zerfl');zvl('Left upper lobectomy','Open the oblique fissure','zeblf','lpai','lipv');
+zvx('Right middle lobectomy','Oblique fissure, front part',{dir:[-.65,.8,.7],focus:['zebra']},'~zelru','~zerfr');zvl('Right middle lobectomy','Oblique fissure, front part','zebra','rpai','ripv');
+zvx('Left lower lobectomy','Open the oblique fissure',{dir:[.55,.85,-.6],focus:['zeblb']},'~zellu','~zerfl');zvl('Left lower lobectomy','Open the oblique fissure','zeblb','lpai','zeal');
 // lung transplantation
 const zvG=['%rab','%raa','%svcj','%ivcj'];
 zvx('Lung transplantation','Atrial cuff',{sel:'thltv',plain:1,dir:[-1,.2,.25],focus:['zvcuf']},'+zvcuf','+zerel',...zvG);zvl('Lung transplantation','Atrial cuff','zvcuf','zerel','rspv','ripv');
@@ -2897,6 +2899,9 @@ tours.push({n:'Small basal vessels: A7, V7 and V8',d:'Drawn vessels that the sca
  {n:'Veins of S7',t:'Two thin veins, one inside S7 and one on the border with S10. They end in the inferior vein.',lm:['ripv','rs7b','rs9v'],sel:'rs7v',show:[...B,'rs7','rs10'],ghost:['rs7','rs10'],hide:['rs7a','rs8a','rs9a','rs10a','rpai','rpa'],dir:[-.55,-.05,1],focus:['rs7v','ripv']},
  {n:'Vein of S8',t:'V8 often shares a stem with V9. Its branch on the border between S8 and S9 marks the plane.',lm:['rs9v','ripv','rs9'],sel:'rs8v',show:[...B,'rs8','rs9'],ghost:['rs8'],hide:['rs8a','rs9a','rs10a','rs7a','rpai','rpa','rs9b','rs10b'],dir:[-1,.35,.5],focus:['rs8v','ripv']},
  {n:'The left side',t:'On the left, S7 and S8 usually share one bronchus, so they count as one segment, S7+8.',lm:['ls78b','ls78a','lipv'],sel:'ls78v',show:['lipv','lpai','lllb','ls78a','ls78b','ls78v','ls9a','ls9b','ls9v','ls10a','ls10b','ls10v','ls78'],ghost:['ls78'],dir:[1,.1,.6],focus:['ls78v','lipv']}]});}
+
+// vessels seen entering the deep face of the muscle, from the front and inside; the left bundle through a clear septum
+zvx('Muscle and omental flaps','Latissimus dorsi',{ghost:['ribs','scap'],focus:['cwlp'],dir:[-.25,.05,1]});zvl('Muscle and omental flaps','Latissimus dorsi','lat','scap');
 }
 // ---- module zw
 {// zw: better pictures for steps whose subject was hidden, tiny or off screen. zm() takes the released picture and changes what is named; null removes a field.
@@ -2965,7 +2970,7 @@ zm('Finding your way: inside the left atrium::Septum from the left',{sel:'zwfol'
 zm('Finding your way: inside the left atrium::Medial trigone',{focus:['trigr','avn','a3','p3']},['a3','p3','avn','ncc']);
 zm('Finding your way: the pericardial sinuses and great vessels::Oblique sinus',{focus:['osin','pref','ivc'],dir:[-.1,-.3,-1]},['lipv','ripv','ivc']);
 zm('Electrical activation::Delay at the node',{cut:null,at:null,dir:[-.9,.3,.5],show:['ias','cond','tv','cs','rvin','lv2','lv3','lv8','lv9','lv14','memb'],ghost:['rvin'],focus:['avn','his','ias']});
-zm('Electrical activation::Three left septal sites',{cut:null,at:null,dir:[1,.1,-.5],show:['cond','lv2','lv3','lv8','lv9','lv14','lv1','lv4','lv7','lv10','av'],focus:['lbb','laf','lpf']});
+zm('Electrical activation::Three left septal sites',{cut:null,at:null,dir:[1,.1,-.5],show:['cond','lv2','lv3','lv8','lv9','lv14','lv1','lv4','lv7','lv10','av'],ghost:['lv2','lv3'],focus:['lbb','laf','lpf']});
 zm('Electrical activation::Right ventricle',{cut:null,at:null,dir:[-.6,.15,1],show:['cond','modb','apmr','smt','spmr','lv2','lv3','lv8','lv9','lv14','memb'],hide:['purl','laf','lpf'],focus:['rbb','apmr']});
 zm('Landmarks: front of the chest::Notch and midline',{},['zsmid','zsxip']);
 zm('Landmarks: front of the chest::Nipple',{focus:['ribs','clav','zssk']});
