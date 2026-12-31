@@ -10,7 +10,7 @@ Study aid only. Not for diagnosis, planning or treatment.
 Add one of these to the address: `#explore`, `#operations`, `#theatre`, `#compare`, `#scan`, `#learn`, `#measure`, `#review`.
 
 ## Sources
-In the operations, variants, tours, Theatre, Compare, the beating heart and the sliders, the small number after a line leads to its source: a book page, paper or guideline. The wording is original. The text has not been checked by a surgeon.
+In the structure entries, operations, variants, tours, viva answers, Theatre, Compare, the beating heart and the sliders, the small number after a line leads to its source: a book page, paper or guideline. The wording is original. The text has not been checked by a surgeon.
 
 ## Credits
 - Meshes: BodyParts3D, © The Database Center for Life Science, CC BY 4.0. Simplified, re-segmented and extended.

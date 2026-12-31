@@ -13,6 +13,7 @@ export const line=(t,s)=>{const o=of(t);if(!o)return null;const a=o.b?stepOf(t,s
 export const how=(o,esc)=>o?`${o.do?.length?`<ol class="do">${o.do.map(d=>`<li>${T(d,esc)}</li>`).join('')}</ol>`:''}<dl class="od">${rows(R,o,esc)}</dl>`:'';
 export const part=(t,k,esc)=>{const o=of(t);return o?`<dl class="od wide">${k=='set'?rows(B,o.b,esc):rows(F,o.e,esc)}</dl>`:''};
 const one=(r,esc)=>r.length>1?`<a href="${r[1]}" target="_blank" rel="noopener">${esc(r[0])}</a>`:`${esc(REF[r[0][0]]?.[0]||r[0][0])}, PDF p. ${r[0].slice(1)}`;
+export const refList=(R,esc,on)=>`<ol class="rl">${R.map((r,i)=>!on||on.has(i+1)?`<li value="${i+1}">${one(r,esc)}</li>`:'').join('')}</ol>`;
 export const count=()=>used.size;
 export const list=(t,esc,every)=>{const o=of(t);if(!o?.R)return'';return`<ol class="rl">${o.R.map((r,i)=>every||used.has(i+1)?`<li value="${i+1}">${one(r,esc)}</li>`:'').join('')}</ol>`};
 export const all=(t,i,esc)=>`<h3>Set-up</h3>${part(t,'set',esc)}${t.s.map((s,j)=>`<section class="os"><button data-oj="${j}" ${j==i?'aria-current="true"':''}><i>${j+1}</i><b>${esc(s.n)}</b><span>See it</span></button><p>${line(t,s)||esc(s.t)}</p>${how(stepOf(t,s),esc)}</section>`).join('')}<h3>Finish</h3>${part(t,'fin',esc)}<h3 id="allsrc">Sources</h3>${list(t,esc,1)}<p class="src">Page numbers are those of the PDF. Study aid, not a protocol: follow your consultant and your unit.</p>`;
