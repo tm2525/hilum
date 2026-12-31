@@ -2,6 +2,8 @@
 // World here is in mm: x to the patient's left, y up, z to the front.
 const enc=h=>h<=-1024?0:h>=1600?255:h<-200?(h+1024)/824*52:h<600?52+(h+200)/800*178:230+(h-600)/40;
 const dec=(v,K)=>{if(!K)return v<52?-1024+v/52*824:v<230?-200+(v-52)/178*800:600+(v-230)*40;const[h,g]=K;let i=1;while(i<g.length-1&&v>g[i])i++;return h[i-1]+(v-g[i-1])/(g[i]-g[i-1])*(h[i]-h[i-1])};// K: a scan's own grey scale, [HU knots, 8 bit knots]
+// 8 bit value of a density in this scan
+export const encOf=(h,v)=>{if(!v.K)return enc(h);const[H,G]=v.K;let i=1;while(i<H.length-1&&h>H[i])i++;return G[i-1]+(h-H[i-1])/(H[i]-H[i-1])*(G[i]-G[i-1])};
 export const WIN={med:['Mediastinum',-90,330],ves:['Vessels',-80,620],lung:['Lung',-1150,150],bone:['Bone',-300,1300]};
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],len=a=>Math.hypot(...a),nrm=a=>{const l=len(a)||1;return[a[0]/l,a[1]/l,a[2]/l]},mv=(M,p)=>[dot(M[0],p),dot(M[1],p),dot(M[2],p)];
 const inv3=m=>{const[a,b,c]=m[0],[d,e,f]=m[1],[g,h,i]=m[2],A=e*i-f*h,B=c*h-b*i,C=b*f-c*e,D=a*A+d*B+g*C;return[[A/D,B/D,C/D],[(f*g-d*i)/D,(a*i-c*g)/D,(c*d-a*f)/D],[(d*h-e*g)/D,(b*g-a*h)/D,(a*e-b*d)/D]]};
